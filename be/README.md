@@ -83,6 +83,10 @@ mvn test
 - `GET /api/v1/reports/top-items?date=YYYY-MM-DD&limit=10` — thống kê top món bán chạy (ADMIN).
 - `GET /api/v1/reports/summary?date=YYYY-MM-DD` — tổng hợp doanh thu và top món (ADMIN).
 
+Tên bàn chỉ phải duy nhất trong các bàn đang hoạt động. Sau khi xóa mềm, có thể tạo bàn mới hoặc đổi tên bàn khác thành tên cũ; bản ghi bàn đã xóa vẫn được giữ để bảo toàn liên kết với đơn hàng. Tạo hoặc đổi tên trùng bàn đang hoạt động trả HTTP `409`.
+
+Khởi động lại backend để Flyway áp dụng migration `V8__unique_active_table_names`. Migration thay ràng buộc duy nhất trên tên bằng unique index chỉ áp dụng cho bàn đang hoạt động trên PostgreSQL; H2 dùng cột tính toán tương đương. Không cần xóa dữ liệu hoặc sửa migration V1 đã chạy.
+
 ## WebSocket
 
 STOMP endpoint: `/ws`.
